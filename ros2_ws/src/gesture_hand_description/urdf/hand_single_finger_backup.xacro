@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+
+<robot name="gesture_hand"
+       xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- Dimensions in metres -->
+    <xacro:property name="palm_x" value="0.09"/>
+    <xacro:property name="palm_y" value="0.10"/>
+    <xacro:property name="palm_z" value="0.015"/>
+
+    <xacro:property name="finger_width" value="0.014"/>
+    <xacro:property name="finger_thickness" value="0.010"/>
+    <xacro:property name="proximal_length" value="0.035"/>
+    <xacro:property name="distal_length" value="0.030"/>
+
+    <!-- Palm -->
+    <link name="palm_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <box size="${palm_x} ${palm_y} ${palm_z}"/>
+            </geometry>
+            <material name="palm_color">
+                <color rgba="0.2 0.35 0.65 1"/>
+            </material>
+        </visual>
+    </link>
+
+    <!-- Index proximal segment -->
+    <link name="index_proximal">
+        <visual>
+            <origin xyz="0 ${proximal_length/2} 0"/>
+            <geometry>
+                <box size="${finger_width} ${proximal_length} ${finger_thickness}"/>
+            </geometry>
+            <material name="finger_color">
+                <color rgba="0.8 0.8 0.85 1"/>
+            </material>
+        </visual>
+    </link>
+
+    <!-- Index MCP joint -->
+    <joint name="index_mcp" type="revolute">
+        <parent link="palm_link"/>
+        <child link="index_proximal"/>
+        <origin xyz="-0.025 ${palm_y/2} 0" rpy="0 0 0"/>
+        <axis xyz="1 0 0"/>
+        <limit lower="-1.5" upper="0.2" effort="1" velocity="2"/>
+    </joint>
+
+    <!-- Index distal segment -->
+    <link name="index_distal">
+        <visual>
+            <origin xyz="0 ${distal_length/2} 0"/>
+            <geometry>
+                <box size="${finger_width} ${distal_length} ${finger_thickness}"/>
+            </geometry>
+            <material name="finger_color">
+                <color rgba="0.8 0.8 0.85 1"/>
+            </material>
+        </visual>
+    </link>
+
+    <!-- Index PIP joint -->
+    <joint name="index_pip" type="revolute">
+        <parent link="index_proximal"/>
+        <child link="index_distal"/>
+        <origin xyz="0 ${proximal_length} 0" rpy="0 0 0"/>
+        <axis xyz="1 0 0"/>
+        <limit lower="-1.5" upper="0.2" effort="1" velocity="2"/>
+    </joint>
+
+</robot>

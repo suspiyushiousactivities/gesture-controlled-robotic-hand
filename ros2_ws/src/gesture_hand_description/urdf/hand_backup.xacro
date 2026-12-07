@@ -1,0 +1,114 @@
+<?xml version="1.0"?>
+
+<robot name="gesture_hand"
+       xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- Dimensions in metres -->
+    <xacro:property name="palm_x" value="0.09"/>
+    <xacro:property name="palm_y" value="0.10"/>
+    <xacro:property name="palm_z" value="0.015"/>
+
+    <xacro:property name="finger_width" value="0.014"/>
+    <xacro:property name="finger_thickness" value="0.010"/>
+    <xacro:property name="proximal_length" value="0.035"/>
+    <xacro:property name="distal_length" value="0.030"/>
+
+    <!-- Palm -->
+    <link name="palm_link">
+        <visual>
+            <geometry>
+                <box size="${palm_x} ${palm_y} ${palm_z}"/>
+            </geometry>
+            <material name="palm_color">
+                <color rgba="0.2 0.35 0.65 1"/>
+            </material>
+        </visual>
+    </link>
+
+    <!-- Reusable two-joint finger template -->
+    <xacro:macro name="finger" params="finger_name x y yaw">
+
+        <!-- Proximal segment -->
+        <link name="${finger_name}_proximal">
+            <visual>
+                <origin xyz="0 ${proximal_length/2} 0"/>
+                <geometry>
+                    <box size="${finger_width} ${proximal_length} ${finger_thickness}"/>
+                </geometry>
+                <material name="finger_color">
+                    <color rgba="0.8 0.8 0.85 1"/>
+                </material>
+            </visual>
+        </link>
+
+        <!-- MCP joint -->
+        <joint name="${finger_name}_mcp" type="revolute">
+            <parent link="palm_link"/>
+            <child link="${finger_name}_proximal"/>
+            <origin xyz="${x} ${y} 0" rpy="0 0 ${yaw}"/>
+            <axis xyz="1 0 0"/>
+            <limit lower="-1.5" upper="0.2" effort="1" velocity="2"/>
+        </joint>
+
+        <!-- Distal segment -->
+        <link name="${finger_name}_distal">
+            <visual>
+                <origin xyz="0 ${distal_length/2} 0"/>
+                <geometry>
+                    <box size="${finger_width} ${distal_length} ${finger_thickness}"/>
+                </geometry>
+                <material name="finger_color">
+                    <color rgba="0.8 0.8 0.85 1"/>
+                </material>
+            </visual>
+        </link>
+
+        <!-- PIP joint -->
+        <joint name="${finger_name}_pip" type="revolute">
+            <parent link="${finger_name}_proximal"/>
+            <child link="${finger_name}_distal"/>
+            <origin xyz="0 ${proximal_length} 0"/>
+            <axis xyz="1 0 0"/>
+            <limit lower="-1.5" upper="0.2" effort="1" velocity="2"/>
+        </joint>
+
+    </xacro:macro>
+
+    <!-- Four fingers -->
+    <xacro:finger finger_name="index"  x="-0.027" y="0.05" yaw="0"/>
+    <xacro:finger finger_name="middle" x="-0.009" y="0.05" yaw="0"/>
+    <xacro:finger finger_name="ring"   x="0.009"  y="0.05" yaw="0"/>
+    <xacro:finger finger_name="pinky"  x="0.027"  y="0.05" yaw="0"/>
+
+    <!-- Simplified angled thumb -->
+    <xacro:finger finger_name="thumb" x="-0.040" y="0.015" yaw="0.7"/>
+
+  <!-- FOREARM ENCLOSURE -->
+
+  <link name="forearm_link">
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.065 0.14 0.035"/>
+      </geometry>
+      <material name="forearm_grey">
+        <color rgba="0.35 0.38 0.42 1.0"/>
+      </material>
+    </visual>
+
+    <collision>
+      <geometry>
+        <box size="0.065 0.14 0.035"/>
+      </geometry>
+    </collision>
+
+  </link>
+
+  <joint name="forearm_fixed" type="fixed">
+    <parent link="palm_link"/>
+    <child link="forearm_link"/>
+    <origin xyz="0 -0.12 0" rpy="0 0 0"/>
+  </joint>
+
+</robot>
