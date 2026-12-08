@@ -227,11 +227,11 @@ Once all components are running, hand movements captured by the webcam should be
 
 Final-year project developed by students of Robotics and Automation Engineering.
 
-- **Piyush** - Computer vision integration, joint angle calculation, system integration and ROS 2 simulation.
-- **Amit** - Computer vision and MediaPipe development.
-- **Aman** - Computer vision and MediaPipe development.
-- **Ayush** - CAD and mechanical design.
-- **Supreet** - CAD and mechanical design.
+- **Piyush Dawane** - Computer vision integration, joint angle calculation, system integration and ROS 2 simulation.
+- **Amit Daundkar** - Computer vision and MediaPipe development.
+- **Aman Tiwari** - Computer vision and MediaPipe development.
+- **Aayush Sreedhar** - CAD and mechanical design.
+- **Supreet Vats** - CAD and mechanical design.
 
 ## License
 
